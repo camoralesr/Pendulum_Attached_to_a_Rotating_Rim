@@ -104,11 +104,11 @@ lambda_upper = float(lambda_max.max())
 norm = Normalize(vmin=lambda_min, vmax=lambda_upper)
 points = ax.scatter(np.tile(ks, nKeep), phi_strobe.ravel(),
                     c=np.tile(lambda_max, nKeep), cmap="rainbow",
-                    norm=norm, s=0.2, linewidths=0, rasterized=True)
+                    norm=norm, s=0.05, linewidths=0, rasterized=True)
 
 cbar = fig.colorbar(points, ax=ax, orientation="horizontal", location="top",
                     fraction=0.045, pad=0.05, shrink=1, aspect=30)
-cbar.set_ticks(np.linspace(lambda_min, lambda_upper, 5))
+cbar.set_ticks(np.linspace(lambda_min, lambda_upper, 6))
 cbar.ax.xaxis.set_major_formatter(FormatStrFormatter("%.3f"))
 cbar.ax.text(-0.03, 0.65, r"$\lambda_{\max}$", transform=cbar.ax.transAxes,
              fontsize=12, va="center", ha="right")
